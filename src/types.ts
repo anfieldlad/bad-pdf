@@ -11,6 +11,17 @@ export type PdfPageSize = {
   height: number;
 };
 
+export type ExistingTextItem = {
+  id: string;
+  pageIndex: number;
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  fontSize: number;
+};
+
 export type BaseOverlay = {
   id: string;
   pageIndex: number;

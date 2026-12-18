@@ -1,16 +1,7 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import type { Overlay, PdfPageSize } from './types';
-
-function hexToRgb(hex: string) {
-  const normalized = hex.replace('#', '');
-  const value = Number.parseInt(normalized, 16);
-
-  return {
-    r: ((value >> 16) & 255) / 255,
-    g: ((value >> 8) & 255) / 255,
-    b: (value & 255) / 255,
-  };
-}
+import { renderedOverlayToPdfRect } from './pdf/pdfCoordinates';
+import { editedPdfFilename, hexToRgb } from './pdf/pdfExportUtils';
 
 function downloadBytes(bytes: Uint8Array, filename: string) {
   const copy = new Uint8Array(bytes.byteLength);
@@ -45,12 +36,10 @@ export async function exportPdf(
     }
 
     const { width: pdfWidth, height: pdfHeight } = page.getSize();
-    const x = (overlay.x / renderedSize.width) * pdfWidth;
-    const y =
-      pdfHeight -
-      ((overlay.y + overlay.height) / renderedSize.height) * pdfHeight;
-    const width = (overlay.width / renderedSize.width) * pdfWidth;
-    const height = (overlay.height / renderedSize.height) * pdfHeight;
+    const { x, y, width, height } = renderedOverlayToPdfRect(overlay, renderedSize, {
+      width: pdfWidth,
+      height: pdfHeight,
+    });
 
     if (overlay.type === 'text') {
       const textRgb = hexToRgb(overlay.color);
@@ -91,6 +80,5 @@ export async function exportPdf(
   }
 
   const output = await pdf.save();
-  const baseName = sourceName.replace(/\.pdf$/i, '');
-  downloadBytes(output, `${baseName}-edited.pdf`);
+  downloadBytes(output, editedPdfFilename(sourceName));
 }

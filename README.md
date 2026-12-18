@@ -51,6 +51,18 @@ Run lint checks:
 npm run lint
 ```
 
+Run TypeScript checks:
+
+```bash
+npm run typecheck
+```
+
+Run unit tests:
+
+```bash
+npm test
+```
+
 ## Current Editing Model
 
 The app supports practical browser-based PDF editing:
@@ -71,4 +83,3 @@ Planning documents are included:
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](./LICENSE).
-
