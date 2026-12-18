@@ -436,7 +436,7 @@ function App() {
 
         <p className="creator-credit upload-creator">
           Created by{' '}
-          <a className="creator-link" href="https://badai.tech/" target="_blank" rel="noreferrer">
+          <a className="creator-link" href="https://bad.ai.id/" target="_blank" rel="noreferrer">
             BAD AI
           </a>
         </p>
@@ -517,7 +517,7 @@ function App() {
 
         <p className="creator-credit sidebar-creator">
           Created by{' '}
-          <a className="creator-link" href="https://badai.tech/" target="_blank" rel="noreferrer">
+          <a className="creator-link" href="https://bad.ai.id/" target="_blank" rel="noreferrer">
             BAD AI
           </a>
         </p>

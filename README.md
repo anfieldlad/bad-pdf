@@ -2,7 +2,7 @@
 
 Bad PDF is a browser-based PDF editor for adding signatures, adding text, visually replacing existing PDF text, and downloading the edited document.
 
-Created by [BAD AI](https://badai.tech/).
+Created by [BAD AI](https://bad.ai.id/).
 
 ## Features
 
